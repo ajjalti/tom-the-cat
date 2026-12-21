@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bureau Vivant – Un chat virtuel qui joue avec vos icônes</title>
+<meta name="description" content="Un compagnon de bureau interactif pour Windows : il se déplace, réagit et joue autour de vos icônes. Paiement sécurisé par PayPal ou carte Visa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1fb;--ink:#1c1633;--muted:#5d5678;--coral:#ff5a36;--violet:#5b3df5;--card:#fff;--line:#dcd6ee;--night:#120e24}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Segoe UI",sans-serif;line-height:1.08;margin:0}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:6px}
+.btn{display:inline-block;background:var(--coral);color:#fff;font-weight:600;text-decoration:none;padding:15px 28px;border-radius:999px;border:0;cursor:pointer;font-size:1.05rem;transition:transform .15s,background .15s}
+.btn:hover{background:#e8451f;transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.logo{font:800 1.3rem "Bricolage Grotesque",sans-serif;text-decoration:none}
+nav{display:flex;gap:26px;align-items:center}
+nav a{text-decoration:none;font-weight:500;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+nav .btn{padding:10px 20px;color:#fff;font-size:.95rem}
+.hero{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:center;padding:56px 0 72px}
+.hero h1{font-size:clamp(2.6rem,6vw,4.4rem);font-weight:800;letter-spacing:-.02em}
+.hero p{color:var(--muted);font-size:1.2rem;max-width:34ch;margin:22px 0 32px}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.small{font-size:.9rem;color:var(--muted);margin-top:16px}
+.shot{border-radius:16px;overflow:hidden;background:var(--night);box-shadow:0 30px 60px -20px rgba(28,22,51,.45)}
+.shot img{display:block;width:100%;height:auto}
+.hero .shot{transform:rotate(1.5deg)}
+.band{background:var(--night);color:#f4f1fb;padding:84px 0}
+.band h2{font-size:clamp(2rem,4vw,3rem);max-width:18ch}
+.band p.lead{color:#b9b1d6;max-width:52ch;margin:16px 0 40px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gallery figure{margin:0}
+.gallery img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid #2e2650}
+.gallery figcaption{font-size:.92rem;color:#b9b1d6;margin-top:10px}
+section.pad{padding:84px 0}
+section h2{font-size:clamp(2rem,4vw,2.9rem)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border-top:2px solid var(--ink)}
+.features div{padding:28px 28px 8px 0}
+.features div+div{padding-left:28px;border-left:1px solid var(--line)}
+.features h3{font-size:1.4rem;margin-bottom:10px}
+.features p{margin:0;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px;counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;background:var(--card);border-radius:14px;padding:26px;border:1px solid var(--line)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--violet);color:#fff;font:800 1.1rem "Bricolage Grotesque",sans-serif;margin-bottom:14px}
+.steps h3{font-size:1.2rem;margin-bottom:6px}
+.steps p{margin:0;color:var(--muted)}
+.buy{background:linear-gradient(135deg,#ff5a36,#c2318f 60%,#5b3df5);color:#fff;padding:84px 0}
+.buy-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.buy h2{font-size:clamp(2rem,4.4vw,3.2rem)}
+.buy ul{list-style:none;padding:0;margin:24px 0 0}
+.buy li{padding:6px 0 6px 28px;position:relative}
+.buy li::before{content:"✓";position:absolute;left:0;font-weight:800}
+.checkout{background:#fff;color:var(--ink);border-radius:20px;padding:32px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.price{font:800 3.2rem "Bricolage Grotesque",sans-serif;line-height:1}
+.price small{font:500 1rem "Instrument Sans",sans-serif;color:var(--muted);margin-left:6px}
+.checkout p{color:var(--muted);margin:10px 0 22px;font-size:.96rem}
+#paypal-button-container{min-height:120px}
+.secure{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px;font-size:.85rem;color:var(--muted)}
+.badge{border:1px solid var(--line);border-radius:6px;padding:3px 9px;font-weight:700;color:var(--ink);font-size:.8rem}
+.badge.visa{font-style:italic;color:#1a1f71;letter-spacing:.02em}
+.success{display:none;text-align:center}
+.success h3{font-size:1.6rem;margin-bottom:8px}
+.success .btn{margin-top:14px}
+.err{display:none;color:#b3261e;font-size:.92rem;margin-top:12px}
+.support{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.support p{color:var(--muted);max-width:46ch}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:600;font-size:1.1rem}
+details p{margin:10px 0 0;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{margin-left:18px}
+@media(max-width:860px){
+.hero,.buy-grid,.support{grid-template-columns:1fr;gap:36px}
+.gallery,.features,.steps{grid-template-columns:1fr}
+.features div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+nav a:not(.btn){display:none}
+.hero .shot{transform:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <a class="logo" href="#">🐾 Bureau Vivant</a>
+    <nav>
+      <a href="#apercu">Aperçu</a>
+      <a href="#fonctions">Fonctions</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn" href="#acheter">Acheter</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Rendez votre bureau vivant.</h1>
+      <p>Un compagnon interactif qui se déplace, réagit et joue autour de vos icônes et raccourcis.</p>
+      <div class="cta-row">
+        <a class="btn" href="#acheter">Acheter l’application</a>
+        <a class="btn ghost" href="#apercu">Voir en action</a>
+      </div>
+      <p class="small">Pour Windows 10 et 11 · Paiement sécurisé PayPal ou carte Visa</p>
+    </div>
+    <div class="shot"><img src="img/capture-2.jpg" alt="Le chat virtuel se faufile entre deux fenêtres PowerShell sur le bureau Windows" width="1280" height="680"></div>
+  </section>
+</div>
+
+<section class="band" id="apercu">
+  <div class="wrap">
+    <h2>Il ne reste jamais figé dans un coin.</h2>
+    <p class="lead">Votre animal virtuel se promène sur le bureau, passe devant vos fenêtres et s’installe où bon lui semble.</p>
+    <div class="gallery">
+      <figure><img src="img/capture-1.jpg" alt="Le chat debout près des icônes du bureau" loading="lazy" width="1280" height="680"><figcaption>Il se pose près de vos icônes.</figcaption></figure>
+      <figure><img src="img/capture-2.jpg" alt="Le chat qui court le long d’une fenêtre" loading="lazy" width="1280" height="680"><figcaption>Il court le long de vos fenêtres.</figcaption></figure>
+      <figure><img src="img/capture-3.jpg" alt="Le chat allongé sur le bord d’une fenêtre" loading="lazy" width="1280" height="680"><figcaption>Il s’allonge sur le bord d’une fenêtre.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="fonctions">
+  <div class="wrap">
+    <h2>Ce qui le rend unique</h2>
+    <div class="features">
+      <div><h3>Interaction avec le bureau</h3><p>Il se déplace, réagit et joue autour de vos icônes et raccourcis.</p></div>
+      <div><h3>Prise en main immédiate</h3><p>Des contrôles intuitifs et des interactions fluides, sans configuration lourde.</p></div>
+      <div><h3>Compagnon de session</h3><p>Idéal pour le code, le montage, les streams ou les longues journées de travail.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" style="padding-top:0">
+  <div class="wrap">
+    <h2>Prêt en trois étapes</h2>
+    <ol class="steps">
+      <li><h3>Achetez</h3><p>Payez en quelques secondes avec PayPal ou une carte Visa.</p></li>
+      <li><h3>Téléchargez</h3><p>Le lien de téléchargement s’affiche juste après le paiement.</p></li>
+      <li><h3>Lancez le .exe</h3><p>Votre compagnon apparaît sur le bureau. Aucune installation compliquée.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="buy" id="acheter">
+  <div class="wrap buy-grid">
+    <div>
+      <h2>Adoptez votre compagnon de bureau.</h2>
+      <ul>
+        <li>Application Windows (.exe), à vous pour toujours</li>
+        <li>Mises à jour futures : nouvelles animations et comportements</li>
+        <li>Optimisations de performances régulières</li>
+        <li>Paiement sécurisé, sans création de compte</li>
+      </ul>
+    </div>
+
+    <div class="checkout" id="checkout">
+      <div id="pay-box">
+        <div class="price"><span id="price-label">1,99</span> <span id="cur-label">€</span><small>paiement unique</small></div>
+        <p>Choisissez PayPal ou payez directement par carte bancaire (Visa, Mastercard).</p>
+        <div id="paypal-button-container"></div>
+        <div class="err" id="pay-error" role="alert">Le paiement n’a pas abouti. Aucun montant n’a été débité. Réessayez ou contactez-nous.</div>
+        <div class="secure"><span>🔒 Paiement sécurisé</span><span class="badge">PayPal</span><span class="badge visa">VISA</span><span class="badge">Mastercard</span></div>
+      </div>
+      <div class="success" id="success" role="status">
+        <h3>Merci pour votre achat !</h3>
+        <p>Votre paiement est confirmé. Téléchargez l’application maintenant : ce lien reste valable 15 minutes.</p>
+        <a class="btn" id="download-link" href="#" download>Télécharger l’application</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad">
+  <div class="wrap support">
+    <div>
+      <h2>Pourquoi soutenir le projet ?</h2>
+      <p>Chaque café contribue directement aux prochaines animations, aux nouveaux comportements d’interaction, à l’optimisation des performances et aux futures mises à jour. Merci pour votre soutien !</p>
+      <p><a class="btn ghost" id="coffee-link" href="#acheter">☕ Offrir un café</a></p>
+    </div>
+    <div id="faq">
+      <details><summary>Sur quels systèmes fonctionne-t-il ?</summary><p>Sur Windows 10 et Windows 11.</p></details>
+      <details><summary>Ralentit-il mon ordinateur ?</summary><p>Non. Il est conçu pour rester léger et les optimisations continuent à chaque mise à jour.</p></details>
+      <details><summary>Windows m’avertit à l’ouverture du fichier. Est-ce normal ?</summary><p>Pour un programme indépendant, Windows SmartScreen peut afficher un avertissement. Cliquez sur « Informations complémentaires », puis « Exécuter quand même ».</p></details>
+      <details><summary>Puis-je être remboursé ?</summary><p>Si l’application ne fonctionne pas sur votre machine, écrivez-nous dans les 14 jours et nous vous rembourserons.</p></details>
+      <details><summary>Comment désinstaller ?</summary><p>Fermez l’application, puis supprimez simplement le fichier .exe.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Bureau Vivant. Tous droits réservés.</span>
+    <span><a href="mailto:contact@votre-domaine.com">Contact</a><a href="#">Conditions de vente</a><a href="#">Confidentialité</a></span>
+  </div>
+</footer>
+
+<script>
+/* ============ CONFIGURATION : modifiez uniquement ce bloc ============ */
+const CONFIG = {
+  PAYPAL_CLIENT_ID: "VOTRE_CLIENT_ID_PAYPAL", // Client ID LIVE (public, commence par "A", ~80 caractères)
+  API_URL: "https://VOTRE-WORKER.VOTRE-COMPTE.workers.dev", // adresse de votre Worker Cloudflare
+  PRICE: "1.99",                              // affichage seulement : le vrai prix est dans le Worker
+  CURRENCY: "EUR",
+  PAYPAL_ME: "https://www.paypal.me/monComptable" // bouton « café »
+};
+/* ===================================================================== */
+
+(function(){
+  const $ = id => document.getElementById(id);
+  const err = m => { const e=$("pay-error"); e.textContent=m; e.style.display="block"; };
+  $("price-label").textContent = CONFIG.PRICE.replace(".", ",");
+  $("cur-label").textContent = {EUR:"€",USD:"$",GBP:"£"}[CONFIG.CURRENCY] || CONFIG.CURRENCY;
+  $("coffee-link").href = CONFIG.PAYPAL_ME;
+
+  if (CONFIG.PAYPAL_CLIENT_ID.startsWith("VOTRE") || CONFIG.API_URL.includes("VOTRE")) {
+    $("paypal-button-container").innerHTML = '<p>Paiement bientôt disponible.</p>'; return;
+  }
+
+  const s = document.createElement("script");
+  s.src = "https://www.paypal.com/sdk/js?client-id="+encodeURIComponent(CONFIG.PAYPAL_CLIENT_ID)
+        + "&currency="+CONFIG.CURRENCY+"&locale=fr_FR&enable-funding=card";
+  s.onerror = () => err("Impossible de charger PayPal. Vérifiez votre connexion et réessayez.");
+  s.onload = () => {
+    paypal.Buttons({
+      style:{layout:"vertical",shape:"pill",label:"pay",height:48},
+      // La commande est créée par le serveur (prix non modifiable)
+      createOrder: () => fetch(CONFIG.API_URL+"/create-order",{method:"POST"}).then(r=>r.json()).then(d=>d.id),
+      // Le serveur valide le paiement auprès de PayPal puis renvoie un lien temporaire
+      onApprove: d => fetch(CONFIG.API_URL+"/capture-order",{
+          method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({orderID:d.orderID})
+        }).then(r=>r.json()).then(r=>{
+          if(!r.downloadUrl) throw new Error();
+          $("download-link").href = r.downloadUrl;
+          $("pay-box").style.display="none";
+          $("success").style.display="block";
+        }).catch(()=>err("Paiement reçu mais le lien n’a pas pu être généré. Écrivez-nous avec votre reçu PayPal.")),
+      onError: () => err("Le paiement n’a pas abouti. Aucun montant n’a été débité. Réessayez ou contactez-nous.")
+    }).render("#paypal-button-container");
+  };
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>
